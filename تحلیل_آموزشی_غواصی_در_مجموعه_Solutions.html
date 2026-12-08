@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>شیرجه در اقیانوس — درس دوم زبان انگلیسی (سطح A2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora Style Tokens */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      --font-headline: 'Vazirmatn', 'Instrument Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-en: 'Instrument Sans', 'Plus Jakarta Sans', sans-serif;
+      --font-mono-en: 'Geist Mono', monospace;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --hero-gradient: radial-gradient(ellipse 80% 60% at 50% 0%, #163840 0%, #0c1214 75%);
+      --ocean-depth-gradient: linear-gradient(180deg, #163840 0%, #11242b 32%, #0d181c 68%, #080d0f 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --sage-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --cyan-border: color-mix(in srgb, var(--primary) 40%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 45%, transparent);
+      --dock-backdrop: color-mix(in srgb, var(--surface-container-low) 90%, transparent);
+      --bubble-tint: color-mix(in srgb, var(--primary) 26%, transparent);
+
+      /* 3. Shared Tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      --display-size: clamp(2.15rem, 1.4rem + 3vw, 3.65rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4, p { margin: 0; }
+    .en-text {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .en-mono {
+      font-family: var(--font-mono-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      font-size: var(--label-size);
+    }
+    .fa-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Course Bar (static header) */
+    .lesson-header {
+      background: var(--hero-gradient);
+      border-bottom: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+    .lesson-header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .course-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+    .meta-pill.accent {
+      background: var(--cyan-tint);
+      border-color: var(--cyan-border);
+      color: var(--primary);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-subtitle-en {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: var(--heading-tracking);
+      margin-bottom: var(--space-md);
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-tint);
+    }
+
+    /* Hero Visual Panel */
+    .hero-ocean-card {
+      position: relative;
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      overflow: hidden;
+    }
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .metric-tile .metric-value {
+      font-family: var(--font-en);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-tile .metric-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Animated ocean waves & bubbles inside hero SVG */
+    .hero-svg-wrap {
+      position: relative;
+      border-radius: var(--rounded);
+      background: var(--ocean-depth-gradient);
+      border: var(--hairline);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    @keyframes floatBubble {
+      0% { transform: translateY(20px) scale(0.85); opacity: 0; }
+      25% { opacity: 0.75; }
+      100% { transform: translateY(-130px) scale(1.1); opacity: 0; }
+    }
+    @keyframes gentleSway {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .bubble-anim {
+      animation: floatBubble 4.5s var(--ease-in-out) infinite;
+      transform-origin: center;
+    }
+    .bubble-anim-2 { animation-delay: 1.4s; animation-duration: 5.2s; }
+    .bubble-anim-3 { animation-delay: 2.7s; animation-duration: 3.9s; }
+    .diver-float {
+      animation: gentleSway 3.8s var(--ease-in-out) infinite;
+    }
+
+    /* Slide Section Framing & Reveal Transitions */
+    .slide-section {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      scroll-margin-top: var(--space-lg);
+      transition: box-shadow var(--dur-long) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .slide-section.is-active-slide {
+      border-color: var(--outline);
+      box-shadow: 0 0 0 1px var(--cyan-tint);
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .slide-index {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .slide-num-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-mono-en);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .slide-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .slide-desc {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Slide 02: Filterable 3D Flashcards */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .filter-chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .flashcard-card-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      container-type: inline-size;
+    }
+    .flashcard-wrap {
+      perspective: 1100px;
+      min-height: 200px;
+    }
+    .flashcard-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 520ms var(--ease-out);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: right;
+      color: inherit;
+    }
+    .flashcard-wrap.is-flipped .flashcard-btn {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-btn:hover .flashcard-face {
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .flashcard-card-shell.is-mastered .flashcard-face {
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--surface-container);
+    }
+    .fc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .fc-pos {
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono-en);
+      font-size: var(--label-size);
+    }
+    .fc-word-en {
+      font-family: var(--font-en);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      direction: ltr;
+      text-align: left;
+      margin: var(--space-sm) 0 var(--space-xs);
+    }
+    .fc-phonetic {
+      font-family: var(--font-mono-en);
+      font-size: var(--label-size);
+      color: var(--primary);
+      direction: ltr;
+      text-align: left;
+    }
+    .fc-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .fc-meaning-fa {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .fc-example-en {
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      direction: ltr;
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .fc-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0 var(--space-xs);
+    }
+    .master-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .master-toggle.is-done {
+      background: var(--sage-tint);
+      border-color: var(--sage-border);
+      color: var(--tertiary);
+    }
+
+    /* Slide 03: Scrollytelling Ocean Depth Explorer (NO transform on sticky container!) */
+    .scrolly-section {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      scroll-margin-top: var(--space-lg);
+      /* Never put overflow:hidden or transform here so sticky figure works cleanly */
+    }
+    .scrolly-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: var(--space-lg);
+      margin: 0;
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .depth-hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .depth-svg-box {
+      background: var(--ocean-depth-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+    .depth-quick-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .depth-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .depth-tab-btn.active {
+      background: var(--cyan-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .scrolly-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .depth-step {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .depth-step.is-active {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .depth-step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .status-chip.warn {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .status-chip.danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+    .gear-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .gear-pill {
+      background: var(--surface-container-high);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 3px var(--space-sm);
+      font-family: var(--font-en);
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      direction: ltr;
+    }
+
+    /* Slide 04: Aquatic Sports Explorer */
+    .sports-explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sports-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sport-card-btn {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: right;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 120px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .sport-card-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .sport-card-btn.active {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .sport-detail-panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .detail-kv-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .detail-kv-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Slide 05: Safety Rules & Story Grammar */
+    .safety-split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .safety-checklist {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .safety-item-btn {
+      width: 100%;
+      min-height: 54px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .safety-item-btn:hover {
+      background: var(--surface-container);
+    }
+    .safety-item-btn.checked {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .check-box-visual {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--on-primary);
+    }
+    .safety-item-btn.checked .check-box-visual {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .readiness-bar-track {
+      height: 10px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .readiness-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .story-passage-box {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .vocab-highlight-btn {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid var(--cyan-border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: var(--font-en);
+      font-size: inherit;
+      cursor: pointer;
+    }
+    .vocab-highlight-btn:hover {
+      background: var(--primary-container);
+    }
+    .vocab-tooltip-well {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 64px;
+    }
+
+    /* Slide 06: Collocations & Odd-One-Out Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lab-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .collocation-pair-row {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .choice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      color: var(--on-surface);
+      font-family: var(--font-en);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .choice-pill-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .choice-pill-btn.is-correct {
+      background: var(--sage-tint);
+      box-shadow: 0 0 0 1px var(--tertiary);
+      color: var(--tertiary);
+    }
+    .choice-pill-btn.is-wrong {
+      background: var(--error-tint);
+      box-shadow: 0 0 0 1px var(--error);
+      color: var(--error);
+    }
+
+    /* Slide 07: Interactive Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .quiz-q-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn.selected-correct {
+      background: var(--sage-tint);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .quiz-opt-btn.selected-wrong {
+      background: var(--error-tint);
+      box-shadow: 0 0 0 1px var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sage-border);
+    }
+    .quiz-feedback.err {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+    .quiz-summary-panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Slide Navigation Dock (bottom floating controller) */
+    .slide-dock {
+      position: fixed;
+      bottom: var(--space-md);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      background: var(--dock-backdrop);
+      backdrop-filter: blur(10px);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-full);
+      padding: 6px var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--background) 70%, transparent);
+      max-width: calc(100vw - 24px);
+    }
+    .dock-nav-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: var(--hairline);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .dock-nav-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--primary);
+    }
+    .dock-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .dock-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 var(--space-xs);
+    }
+    .dock-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--outline);
+      cursor: pointer;
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .dock-dot.active {
+      width: 24px;
+      background: var(--primary);
+    }
+    .dock-counter {
+      font-family: var(--font-mono-en);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-inline: var(--space-xs);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .sources-footer {
+      max-width: 1180px;
+      margin: 0 auto var(--space-3xl);
+      padding: var(--space-lg);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      line-height: 1.7;
+    }
+
+    /* Container queries for flashcards */
+    @container (max-width: 270px) {
+      .fc-word-en { font-size: 1.25rem; }
+      .flashcard-face { padding: var(--space-md); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .lesson-header-inner,
+      .scrolly-layout,
+      .sports-explorer-grid,
+      .safety-split-grid,
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-3xl);
+        gap: var(--space-xl);
+      }
+      .slide-section,
+      .scrolly-section {
+        padding: var(--space-md);
+      }
+      .lesson-header {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .hero-stats-row,
+      .depth-hud {
+        grid-template-columns: 1fr;
+      }
+      .depth-quick-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dock-dots {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 01: Static Lesson Hero Header -->
+  <header class="lesson-header slide-target" id="slide-1" data-slide-index="0">
+    <div class="lesson-header-inner">
+      <div>
+        <div class="course-meta-row">
+          <span class="meta-pill accent">
+            <i data-lucide="waves" width="15" height="15" aria-hidden="true"></i>
+            <bdi dir="ltr">Solutions Pre-Intermediate • Unit 2</bdi>
+          </span>
+          <span class="meta-pill">
+            <i data-lucide="graduation-cap" width="15" height="15" aria-hidden="true"></i>
+            سطح زبان: <bdi dir="ltr">A2</bdi>
+          </span>
+          <span class="meta-pill">
+            <i data-lucide="layers" width="15" height="15" aria-hidden="true"></i>
+            ارائه تعاملی ۷ مرحله‌ای
+          </span>
+        </div>
+
+        <h1 class="hero-title">شیرجه در اقیانوس</h1>
+        <div class="hero-subtitle-en"><bdi dir="ltr">Diving into an Ocean — Vocabulary, Safety &amp; Aquatic Sports</bdi></div>
+        <p class="hero-lede">
+          در این ارائه تعاملی از درس دوم کتاب <bdi dir="ltr">Solutions Pre-Intermediate</bdi>، واژگان کلیدی غواصی و ورزش‌های آبی در سطح <bdi dir="ltr">A2</bdi> را با کارت‌های سه‌بعدی، شبیه‌ساز عمق اقیانوس، فهرست قوانین ایمنی و آزمون فوری یاد می‌گیرید.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="jumpToSlide(1)">
+            <span>شروع ارائه: مرور واژگان</span>
+            <i data-lucide="arrow-down-left" width="18" height="18" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="jumpToSlide(6)">
+            <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+            <span>رفتن مستقیم به آزمون</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-ocean-card">
+        <div class="hero-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 420 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+            <!-- Depth grid lines -->
+            <line x1="0" y1="55" x2="420" y2="55" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="115" x2="420" y2="115" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="175" x2="420" y2="175" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <!-- Surface wave -->
+            <path d="M0,38 Q52,24 105,38 T210,38 T315,38 T420,38 L420,0 L0,0 Z" fill="var(--background)" opacity="0.55"/>
+            <path d="M0,38 Q52,24 105,38 T210,38 T315,38 T420,38" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+            <!-- Seafloor & underwater rock cave silhouette -->
+            <path d="M0,220 L0,185 Q65,165 130,192 T265,180 Q340,150 420,178 L420,220 Z" fill="var(--surface-container-low)"/>
+            <!-- Rising air bubbles -->
+            <circle class="bubble-anim" cx="185" cy="140" r="5" fill="var(--bubble-tint)" stroke="var(--primary)" stroke-width="1.2"/>
+            <circle class="bubble-anim bubble-anim-2" cx="202" cy="155" r="7" fill="var(--bubble-tint)" stroke="var(--primary)" stroke-width="1.2"/>
+            <circle class="bubble-anim bubble-anim-3" cx="174" cy="160" r="3.5" fill="var(--bubble-tint)" stroke="var(--primary)" stroke-width="1.2"/>
+            <!-- Stylized diver silhouette -->
+            <g class="diver-float" transform="translate(150, 92)">
+              <!-- Air tank -->
+              <rect x="28" y="4" width="38" height="14" rx="7" fill="var(--data-3)"/>
+              <!-- Diver body (wet suit) -->
+              <rect x="20" y="18" width="56" height="18" rx="9" fill="var(--primary)"/>
+              <!-- Fins -->
+              <polygon points="18,22 0,14 3,24" fill="var(--tertiary)"/>
+              <polygon points="18,30 0,38 3,28" fill="var(--tertiary)"/>
+              <!-- Head & Mask -->
+              <circle cx="84" cy="24" r="11" fill="var(--on-surface)"/>
+              <rect x="86" y="18" width="9" height="8" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            </g>
+            <!-- Depth labels -->
+            <text x="16" y="50" fill="var(--on-surface-variant)" font-size="11" font-family="Geist Mono, monospace">0m SURFACE</text>
+            <text x="16" y="110" fill="var(--on-surface-variant)" font-size="11" font-family="Geist Mono, monospace">15m REEF</text>
+            <text x="16" y="170" fill="var(--on-surface-variant)" font-size="11" font-family="Geist Mono, monospace">30m DEEP</text>
+          </svg>
+        </div>
+
+        <div class="hero-stats-row">
+          <div class="metric-tile">
+            <div class="fa-label">واژگان تسلط‌یافته</div>
+            <div class="metric-value tabular-nums" id="hero-vocab-count">0 / 12</div>
+            <div class="metric-delta" id="hero-vocab-status">آماده یادگیری</div>
+          </div>
+          <div class="metric-tile">
+            <div class="fa-label">چک‌لیست ایمنی</div>
+            <div class="metric-value tabular-nums" id="hero-safety-count">0 / 5</div>
+            <div class="metric-delta" id="hero-safety-status">بررسی نشده</div>
+          </div>
+          <div class="metric-tile">
+            <div class="fa-label">امتیاز آزمون</div>
+            <div class="metric-value tabular-nums" id="hero-quiz-score">0 / 6</div>
+            <div class="metric-delta" id="hero-quiz-status">شروع نشده</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Slide 02: Interactive A2 Vocabulary Flashcards -->
+    <section class="slide-section slide-target" id="slide-2" data-slide-index="1" aria-labelledby="slide-2-title">
+      <div class="slide-head reveal-item">
+        <div>
+          <div class="slide-index">
+            <span class="slide-num-badge">SLIDE 02</span>
+            <span class="fa-label">واژگان پایه سطح <bdi dir="ltr">A2</bdi></span>
+          </div>
+          <h2 class="slide-title" id="slide-2-title">کارت‌های تعاملی واژگان غواصی و اقیانوس</h2>
+          <p class="slide-desc">
+            روی هر کارت کلیک کنید تا بچرخد و معنی فارسی به همراه جمله ساده انگلیسی را ببینید. واژگانی را که یاد گرفته‌اید علامت بزنید تا پیشرفت شما ذخیره شود.
+          </p>
+        </div>
+        <div class="status-chip" id="vocab-progress-chip">
+          <i data-lucide="sparkles" width="14" height="14" aria-hidden="true"></i>
+          <span id="vocab-chip-text">۰ از ۱۲ واژه مرور شد</span>
+        </div>
+      </div>
+
+      <div class="toolbar-row reveal-item">
+        <div class="filter-group" role="group" aria-label="فیلتر دسته‌بندی واژگان">
+          <button type="button" class="filter-chip active" data-cat="all" onclick="filterFlashcards('all', this)">همه واژگان (۱۲)</button>
+          <button type="button" class="filter-chip" data-cat="ocean" onclick="filterFlashcards('ocean', this)">اقیانوس و محیط</button>
+          <button type="button" class="filter-chip" data-cat="gear" onclick="filterFlashcards('gear', this)">تجهیزات غواصی</button>
+          <button type="button" class="filter-chip" data-cat="sports" onclick="filterFlashcards('sports', this)">ورزش و ایمنی</button>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-ghost" onclick="flipAllCards()">
+            <i data-lucide="repeat" width="16" height="16" aria-hidden="true"></i>
+            <span>برگرداندن همه</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="flashcards-grid"></div>
+    </section>
+
+    <!-- Slide 03: Scrollytelling Ocean Depth & Equipment Explorer -->
+    <section class="scrolly-section slide-target" id="slide-3" data-slide-index="2" aria-labelledby="slide-3-title">
+      <div class="slide-head reveal-item">
+        <div>
+          <div class="slide-index">
+            <span class="slide-num-badge">SLIDE 03</span>
+            <span class="fa-label">کاوش عمودی اعماق</span>
+          </div>
+          <h2 class="slide-title" id="slide-3-title">سفر از سطح آب تا غارهای عمیق اقیانوس</h2>
+          <p class="slide-desc">
+            با اسکرول کردن یا انتخاب هر لایه، ببینید با افزایش عمق (<bdi dir="ltr">deep ocean</bdi>) چگونه نوع غواصی، تجهیزات مورد نیاز (<bdi dir="ltr">snorkel</bdi> تا <bdi dir="ltr">air tank</bdi>) و سطح ایمنی تغییر می‌کند.
+          </p>
+        </div>
+      </div>
+
+      <div class="scrolly-layout">
+        <figure class="scrolly-graphic">
+          <div class="depth-hud">
+            <div class="metric-tile">
+              <div class="fa-label">عمق فعلی</div>
+              <div class="metric-value tabular-nums" id="hud-depth">0–2 m</div>
+            </div>
+            <div class="metric-tile">
+              <div class="fa-label">روش تنفس</div>
+              <div class="metric-value" style="font-size: 1.05rem;" id="hud-breath">Snorkel Tube</div>
+            </div>
+            <div class="metric-tile">
+              <div class="fa-label">سطح ریسک</div>
+              <div class="metric-value" style="font-size: 1.05rem;" id="hud-risk">Low</div>
+            </div>
+          </div>
+
+          <div class="depth-svg-box">
+            <svg viewBox="0 0 400 320" width="100%" height="320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Depth strata markers -->
+              <line x1="0" y1="60" x2="400" y2="60" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="140" x2="400" y2="140" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="220" x2="400" y2="220" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="290" x2="400" y2="290" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+
+              <text x="14" y="52" fill="var(--primary)" font-size="11" font-family="Geist Mono, monospace">0m  SURFACE (SNORKELING)</text>
+              <text x="14" y="132" fill="var(--on-surface-variant)" font-size="11" font-family="Geist Mono, monospace">12m TRAINING ZONE</text>
+              <text x="14" y="212" fill="var(--on-surface-variant)" font-size="11" font-family="Geist Mono, monospace">25m DEEP OCEAN</text>
+              <text x="14" y="282" fill="var(--data-3)" font-size="11" font-family="Geist Mono, monospace">38m UNDERWATER CAVE</text>
+
+              <!-- Cave arch on bottom right -->
+              <path d="M250,320 Q280,235 350,245 L400,255 L400,320 Z" fill="var(--background)" opacity="0.85" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Active Depth Highlight Band -->
+              <rect id="svg-depth-band" x="0" y="18" width="400" height="58" fill="var(--cyan-tint)" style="transition: y 420ms cubic-bezier(0.16, 1, 0.3, 1);"/>
+
+              <!-- Diver Group that moves vertically -->
+              <g id="svg-diver-group" transform="translate(210, 32)" style="transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);">
+                <!-- Torch beam (only visible in cave mode) -->
+                <polygon id="svg-torch-beam" points="72,14 155,-4 155,34" fill="var(--data-3)" opacity="0"/>
+                <!-- Air Tank (visible from step 1+) -->
+                <rect id="svg-air-tank" x="18" y="-2" width="34" height="12" rx="6" fill="var(--data-3)" opacity="0.15"/>
+                <!-- Snorkel tube (visible at step 0) -->
+                <path id="svg-snorkel-tube" d="M68,14 L68,-12 L75,-12" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round"/>
+                <!-- Diver body -->
+                <rect x="12" y="10" width="48" height="16" rx="8" fill="var(--primary)"/>
+                <!-- Fins -->
+                <polygon points="12,14 -6,7 -4,17" fill="var(--tertiary)"/>
+                <polygon points="12,22 -6,29 -4,19" fill="var(--tertiary)"/>
+                <!-- Head & Mask -->
+                <circle cx="66" cy="17" r="10" fill="var(--on-surface)"/>
+                <rect x="68" y="12" width="8" height="7" rx="2.5" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <figcaption class="fa-label" style="margin-top: var(--space-sm);" id="scrolly-caption">
+            لایه ۱ از ۴: شنای سطحی با لوله تنفس (<bdi dir="ltr">snorkel</bdi>) در آب‌های نزدیک ساحل (<bdi dir="ltr">shore</bdi>).
+          </figcaption>
+
+          <div class="depth-quick-tabs" role="group" aria-label="انتخاب سریع لایه عمق">
+            <button type="button" class="depth-tab-btn active" data-step="0" onclick="activateDepthStep(0)">۰–۲ متر</button>
+            <button type="button" class="depth-tab-btn" data-step="1" onclick="activateDepthStep(1)">۵–۱۲ متر</button>
+            <button type="button" class="depth-tab-btn" data-step="2" onclick="activateDepthStep(2)">۱۸–۳۰ متر</button>
+            <button type="button" class="depth-tab-btn" data-step="3" onclick="activateDepthStep(3)">۳۵+ متر</button>
+          </div>
+        </figure>
+
+        <div class="scrolly-steps" id="scrolly-steps-list">
+          <article class="depth-step is-active" data-step="0" onclick="activateDepthStep(0)">
+            <div class="depth-step-head">
+              <span class="en-mono">ZONE 01 • 0–2M</span>
+              <span class="status-chip">Low Risk</span>
+            </div>
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">سطح آب و اسنورکلینگ (<bdi dir="ltr">Snorkeling</bdi>)</h3>
+            <p style="color: var(--on-surface-variant);">
+              در نزدیکی ساحل (<bdi dir="ltr">shore</bdi>) و روی سطح آب، نیازی به کپسول هوا نیست. با یک <bdi dir="ltr">snorkel</bdi> و ماسک می‌توانید زندگی زیر آب را بدون شیرجه عمیق تماشا کنید.
+            </p>
+            <div class="fc-example-en" style="margin-top: var(--space-sm);">
+              "Snorkeling lets you explore underwater life near the shore without deep diving."
+            </div>
+            <div class="gear-pill-list">
+              <span class="gear-pill">snorkel</span>
+              <span class="gear-pill">mask</span>
+              <span class="gear-pill">life jacket</span>
+            </div>
+          </article>
+
+          <article class="depth-step" data-step="1" onclick="activateDepthStep(1)">
+            <div class="depth-step-head">
+              <span class="en-mono">ZONE 02 • 5–12M</span>
+              <span class="status-chip">Training</span>
+            </div>
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">آموزش اسکوبا و نخستین شیرجه (<bdi dir="ltr">First Dive</bdi>)</h3>
+            <p style="color: var(--on-surface-variant);">
+              پیش از رفتن به اقیانوس آزاد، باید یک دوره کوتاه آموزشی بگذرانید و با مربی (<bdi dir="ltr">instructor</bdi>) و تجهیزات مثل کپسول هوا (<bdi dir="ltr">air tank</bdi>) و لباس غواصی (<bdi dir="ltr">wet suit</bdi>) آشنا شوید.
+            </p>
+            <div class="fc-example-en" style="margin-top: var(--space-sm);">
+              "With a wet suit on, you don't get cold, and your first dive is with an instructor."
+            </div>
+            <div class="gear-pill-list">
+              <span class="gear-pill">air tank</span>
+              <span class="gear-pill">wet suit</span>
+              <span class="gear-pill">instructor</span>
+            </div>
+          </article>
+
+          <article class="depth-step" data-step="2" onclick="activateDepthStep(2)">
+            <div class="depth-step-head">
+              <span class="en-mono">ZONE 03 • 18–30M</span>
+              <span class="status-chip warn">Medium Risk</span>
+            </div>
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">اقیانوس عمیق (<bdi dir="ltr">Deep Ocean</bdi>)</h3>
+            <p style="color: var(--on-surface-variant);">
+              در آب‌های عمیق اقیانوس (<bdi dir="ltr">deep ocean</bdi>) فشار آب بالا می‌رود و کپسول هوا حیاتی است. بسیاری از غواصان ابتدا مضطرب (<bdi dir="ltr">nervous</bdi>) هستند اما خیلی زود مجذوب (<bdi dir="ltr">fascinated</bdi>) دنیای زیر آب می‌شوند.
+            </p>
+            <div class="fc-example-en" style="margin-top: var(--space-sm);">
+              "Swimming underwater in the deep ocean is spectacular—you feel like you're a fish!"
+            </div>
+            <div class="gear-pill-list">
+              <span class="gear-pill">air tank</span>
+              <span class="gear-pill">fins</span>
+              <span class="gear-pill">deep water</span>
+            </div>
+          </article>
+
+          <article class="depth-step" data-step="3" onclick="activateDepthStep(3)">
+            <div class="depth-step-head">
+              <span class="en-mono">ZONE 04 • 35M+</span>
+              <span class="status-chip danger">Extreme Sport</span>
+            </div>
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">غارهای زیرآبی (<bdi dir="ltr">Cave Diving</bdi>)</h3>
+            <p style="color: var(--on-surface-variant);">
+              غواصی در غارهای تاریک و صخره‌ای یک ورزش مخاطره‌آمیز (<bdi dir="ltr">extreme sport</bdi>) است و به کلاه ایمنی (<bdi dir="ltr">helmet</bdi>)، چراغ‌قوه ضدآب و هارنس ایمنی (<bdi dir="ltr">safety harness</bdi>) نیاز دارد.
+            </p>
+            <div class="fc-example-en" style="margin-top: var(--space-sm);">
+              "Cave diving is thrilling, but you must follow strict safety rules."
+            </div>
+            <div class="gear-pill-list">
+              <span class="gear-pill">helmet</span>
+              <span class="gear-pill">torch / light</span>
+              <span class="gear-pill">safety harness</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 04: Aquatic Sports Interactive Explorer -->
+    <section class="slide-section slide-target" id="slide-4" data-slide-index="3" aria-labelledby="slide-4-title">
+      <div class="slide-head reveal-item">
+        <div>
+          <div class="slide-index">
+            <span class="slide-num-badge">SLIDE 04</span>
+            <span class="fa-label">ورزش‌های آبی درس دوم (<bdi dir="ltr">Unit 2H &amp; 2E</bdi>)</span>
+          </div>
+          <h2 class="slide-title" id="slide-4-title">مقایسه ورزش‌های آبی (<bdi dir="ltr">Aquatic Sports</bdi>)</h2>
+          <p class="slide-desc">
+            هر ورزش آبی را انتخاب کنید تا محیط انجام، تجهیزات لازم، سطح خطر و جمله نمونه سطح <bdi dir="ltr">A2</bdi> آن را کنار کارت ببینید.
+          </p>
+        </div>
+      </div>
+
+      <div class="sports-explorer-grid reveal-item">
+        <div class="sports-list-grid" id="sports-cards-list"></div>
+        <aside class="sport-detail-panel" id="sport-detail-panel" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- Slide 05: Safety Rules & Story Context -->
+    <section class="slide-section slide-target" id="slide-5" data-slide-index="4" aria-labelledby="slide-5-title">
+      <div class="slide-head reveal-item">
+        <div>
+          <div class="slide-index">
+            <span class="slide-num-badge">SLIDE 05</span>
+            <span class="fa-label">قوانین ایمنی و متن خواندنی</span>
+          </div>
+          <h2 class="slide-title" id="slide-5-title">قوانین ایمنی (<bdi dir="ltr">Safety Rules</bdi>) و داستان اولین غواصی</h2>
+          <p class="slide-desc">
+            بر اساس متون کتاب درسی، قوانین ایمنی پیش از شیرجه را تیک بزنید و روی واژگان رنگی درون داستان کلیک کنید تا معنی و نقش گرامری آن‌ها نمایش داده شود.
+          </p>
+        </div>
+      </div>
+
+      <div class="safety-split-grid reveal-item">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+            <span style="font-weight: 700;">چک‌لیست آمادگی پیش از غواصی</span>
+            <span class="en-mono" id="readiness-pct-label">0% READY</span>
+          </div>
+          <div class="readiness-bar-track" aria-hidden="true">
+            <div class="readiness-bar-fill" id="readiness-bar-fill"></div>
+          </div>
+          <div class="safety-checklist" id="safety-checklist"></div>
+        </div>
+
+        <div class="story-passage-box">
+          <div class="course-meta-row" style="margin-bottom: var(--space-sm);">
+            <span class="meta-pill accent">داستان کوتاه <bdi dir="ltr">A2</bdi> (برگرفته از فایل شنیداری <bdi dir="ltr">1.24</bdi> و نامه الوییز)</span>
+          </div>
+          <p class="en-text" style="font-size: 1.02rem; line-height: 1.85; color: var(--on-surface);">
+            At school, our teacher told us about a new
+            <button type="button" class="vocab-highlight-btn" onclick="showStoryWord('scuba')">scuba diving</button>
+            course at the local pool. Before going into the
+            <button type="button" class="vocab-highlight-btn" onclick="showStoryWord('deep')">deep</button>
+            sea, we had to learn important
+            <button type="button" class="vocab-highlight-btn" onclick="showStoryWord('rules')">safety rules</button>
+            and check our
+            <button type="button" class="vocab-highlight-btn" onclick="showStoryWord('tank')">air tank</button>.
+            My first dive was amazing! I was
+            <button type="button" class="vocab-highlight-btn" onclick="showStoryWord('nervous')">nervous</button>
+            at first, but soon I felt
+            <button type="button" class="vocab-highlight-btn" onclick="showStoryWord('fascinated')">fascinated</button>
+            by the underwater world. Later, I got my teaching qualification and became an
+            <button type="button" class="vocab-highlight-btn" onclick="showStoryWord('instructor')">instructor</button>!
+          </p>
+
+          <div class="vocab-tooltip-well" id="story-vocab-well" aria-live="polite">
+            <div class="fa-label">راهنمای واژه:</div>
+            <p style="margin-top: 4px; color: var(--on-surface-variant);">
+              روی یکی از کلمات هایلایت‌شده در متن بالا کلیک کنید تا معنی و نکته آموزشی آن نمایش داده شود.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 06: Collocations & Odd-One-Out Lab -->
+    <section class="slide-section slide-target" id="slide-6" data-slide-index="5" aria-labelledby="slide-6-title">
+      <div class="slide-head reveal-item">
+        <div>
+          <div class="slide-index">
+            <span class="slide-num-badge">SLIDE 06</span>
+            <span class="fa-label">کارگاه همنشینی واژگان (<bdi dir="ltr">Collocations</bdi>)</span>
+          </div>
+          <h2 class="slide-title" id="slide-6-title">کشف ترکیب‌های درست و کلمه ناهماهنگ</h2>
+          <p class="slide-desc">
+            در درس دوم <bdi dir="ltr">Solutions</bdi> یاد می‌گیرید کدام فعل‌ها با کدام اسم‌ها می‌آیند (<bdi dir="ltr">fasten a life jacket</bdi>، <bdi dir="ltr">go scuba diving</bdi>) و کدام صفت‌ها با محیط دریا سازگار نیستند.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-grid reveal-item">
+        <div class="lab-card">
+          <h3 style="font-size: var(--subhead-size);">بخش اول: تکمیل ترکیب درست (<bdi dir="ltr">Collocation Match</bdi>)</h3>
+          <div id="collocation-lab-list" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+
+        <div class="lab-card">
+          <h3 style="font-size: var(--subhead-size);">بخش دوم: کلمه ناهماهنگ را پیدا کنید (<bdi dir="ltr">Odd One Out</bdi>)</h3>
+          <div id="odd-one-lab-list" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 07: Interactive A2 Mastery Quiz -->
+    <section class="slide-section slide-target" id="slide-7" data-slide-index="6" aria-labelledby="slide-7-title">
+      <div class="slide-head reveal-item">
+        <div>
+          <div class="slide-index">
+            <span class="slide-num-badge">SLIDE 07</span>
+            <span class="fa-label">ارزیابی پایانی درس</span>
+          </div>
+          <h2 class="slide-title" id="slide-7-title">آزمون سریع ۶ سوالی (<bdi dir="ltr">A2 Ocean &amp; Diving Quiz</bdi>)</h2>
+          <p class="slide-desc">
+            پاسخ هر سوال را انتخاب کنید تا بازخورد فوری دریافت کنید. امتیاز و وضعیت شما به‌صورت خودکار ذخیره می‌شود.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-grid reveal-item">
+        <div id="quiz-questions-container"></div>
+
+        <aside class="quiz-summary-panel">
+          <div class="fa-label">کارنامه لحظه‌ای درس</div>
+          <div class="metric-value tabular-nums" style="font-size: 2.25rem; margin: var(--space-xs) 0;" id="quiz-score-big">0 / 6</div>
+          <p id="quiz-verdict-text" style="color: var(--on-surface-variant); margin-bottom: var(--space-lg);">
+            هنوز به سوالی پاسخ نداده‌اید. از سوال ۱ شروع کنید.
+          </p>
+
+          <div class="detail-kv-list">
+            <div class="detail-kv-item">
+              <span class="fa-label">واژگان تسلط‌یافته</span>
+              <span class="en-mono tabular-nums" id="summary-vocab-val">0 / 12</span>
+            </div>
+            <div class="detail-kv-item">
+              <span class="fa-label">قوانین ایمنی بررسی‌شده</span>
+              <span class="en-mono tabular-nums" id="summary-safety-val">0 / 5</span>
+            </div>
+            <div class="detail-kv-item">
+              <span class="fa-label">پاسخ‌های صحیح آزمون</span>
+              <span class="en-mono tabular-nums" id="summary-quiz-val">0 / 6</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-secondary" onclick="jumpToSlide(0)">
+              <i data-lucide="arrow-up" width="16" height="16" aria-hidden="true"></i>
+              <span>بازگشت به ابتدای ارائه</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+              <span>بازنشانی کل پیشرفت</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sources-footer">
+    <strong>منابع محتوایی:</strong>
+    مفاهیم واژگانی، متون داستان و ساختار آموزشی این ارائه برگرفته از کتاب درسی
+    <span>Solutions Pre-Intermediate (Unit 2: Adventure / Water Sports, Oxford University Press)</span>،
+    فایل‌های تمرینی <span>New Matrix Pre-Intermediate (Test 4 &amp; Test 7)</span>،
+    و راهنمای آموزشی <span>Scuba Diving (Dennis Graver)</span> است.
+  </footer>
+
+  <!-- Floating Presentation Slide Stepper Dock -->
+  <nav class="slide-dock" aria-label="ناوبری اسلایدهای ارائه">
+    <button type="button" class="dock-nav-btn" id="dock-prev-btn" onclick="stepSlide(-1)" aria-label="اسلاید قبلی">
+      <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+      <span>قبلی</span>
+    </button>
+    <div class="dock-dots" id="dock-dots" role="tablist" aria-label="انتخاب اسلاید"></div>
+    <span class="dock-counter tabular-nums" id="dock-counter">01 / 07</span>
+    <button type="button" class="dock-nav-btn" id="dock-next-btn" onclick="stepSlide(1)" aria-label="اسلاید بعدی">
+      <span>بعدی</span>
+      <i data-lucide="chevron-left" width="18" height="18" aria-hidden="true"></i>
+    </button>
+  </nav>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================
+    // 1. DATA SOURCES (All template literals for safety)
+    // =========================================================
+    const FLASHCARDS_DATA = [
+      {
+        id: `ocean`,
+        word: `ocean`,
+        phonetic: `/ˈəʊʃən/`,
+        pos: `noun`,
+        cat: `ocean`,
+        fa: `اقیانوس`,
+        example: `The Pacific Ocean is huge and very deep.`
+      },
+      {
+        id: `deep`,
+        word: `deep`,
+        phonetic: `/diːp/`,
+        pos: `adjective`,
+        cat: `ocean`,
+        fa: `عمیق`,
+        example: `Scuba divers explore deep water under the sea.`
+      },
+      {
+        id: `scuba-diving`,
+        word: `scuba diving`,
+        phonetic: `/ˈskuːbə ˌdaɪvɪŋ/`,
+        pos: `noun`,
+        cat: `sports`,
+        fa: `غواصی اسکوبا (با کپسول هوا)`,
+        example: `I went scuba diving on holiday in Spain.`
+      },
+      {
+        id: `air-tank`,
+        word: `air tank`,
+        phonetic: `/eə tæŋk/`,
+        pos: `noun`,
+        cat: `gear`,
+        fa: `کپسول هوا`,
+        example: `Divers carry an air tank on their back to breathe underwater.`
+      },
+      {
+        id: `snorkel`,
+        word: `snorkel`,
+        phonetic: `/ˈsnɔːkəl/`,
+        pos: `noun / verb`,
+        cat: `gear`,
+        fa: `لوله تنفس سطحی (اسنورکل)`,
+        example: `You breathe through a snorkel when swimming near the surface.`
+      },
+      {
+        id: `safety-rules`,
+        word: `safety rules`,
+        phonetic: `/ˈseɪfti ruːlz/`,
+        pos: `noun phrase`,
+        cat: `sports`,
+        fa: `قوانین ایمنی`,
+        example: `Before you dive, you have to learn important safety rules.`
+      },
+      {
+        id: `aquatic-sports`,
+        word: `aquatic sports`,
+        phonetic: `/əˈkwætɪk spɔːts/`,
+        pos: `noun phrase`,
+        cat: `sports`,
+        fa: `ورزش‌های آبی`,
+        example: `Swimming, surfing, and scuba diving are popular aquatic sports.`
+      },
+      {
+        id: `wet-suit`,
+        word: `wet suit`,
+        phonetic: `/ˈwet suːt/`,
+        pos: `noun`,
+        cat: `gear`,
+        fa: `لباس غواصی (حرارتی)`,
+        example: `With a wet suit on, you don't get cold in the sea.`
+      },
+      {
+        id: `life-jacket`,
+        word: `life jacket`,
+        phonetic: `/ˈlaɪf ˌdʒækɪt/`,
+        pos: `noun`,
+        cat: `gear`,
+        fa: `جلیقه نجات`,
+        example: `Always fasten your life jacket when you board a boat.`
+      },
+      {
+        id: `instructor`,
+        word: `instructor`,
+        phonetic: `/ɪnˈstrʌktə/`,
+        pos: `noun`,
+        cat: `sports`,
+        fa: `مربی آموزشی`,
+        example: `Your first underwater dive is always with an instructor.`
+      },
+      {
+        id: `shore`,
+        word: `shore`,
+        phonetic: `/ʃɔː/`,
+        pos: `noun`,
+        cat: `ocean`,
+        fa: `ساحل / کرانه دریا`,
+        example: `We walked along the sandy shore before entering the water.`
+      },
+      {
+        id: `cave`,
+        word: `cave`,
+        phonetic: `/keɪv/`,
+        pos: `noun`,
+        cat: `ocean`,
+        fa: `غار (ساحلی یا زیرآبی)`,
+        example: `Cave diving in dark underwater caves is an extreme sport.`
+      }
+    ];
+
+    const DEPTH_ZONES = [
+      {
+        depth: `0–2 m`,
+        breath: `Snorkel Tube`,
+        risk: `Low`,
+        yBand: 18,
+        diverY: 32,
+        tankOpacity: 0.15,
+        snorkelOpacity: 1,
+        torchOpacity: 0,
+        caption: `لایه ۱ از ۴: شنای سطحی با لوله تنفس (<bdi dir="ltr">snorkel</bdi>) در آب‌های نزدیک ساحل (<bdi dir="ltr">shore</bdi>).`
+      },
+      {
+        depth: `5–12 m`,
+        breath: `Air Tank + Instructor`,
+        risk: `Low–Medium`,
+        yBand: 86,
+        diverY: 102,
+        tankOpacity: 1,
+        snorkelOpacity: 0,
+        torchOpacity: 0,
+        caption: `لایه ۲ از ۴: آموزش مقدماتی غواصی با <bdi dir="ltr">wet suit</bdi>، کپسول هوا (<bdi dir="ltr">air tank</bdi>) و همراهی مربی.`
+      },
+      {
+        depth: `18–30 m`,
+        breath: `Compressed Air Tank`,
+        risk: `Medium`,
+        yBand: 164,
+        diverY: 180,
+        tankOpacity: 1,
+        snorkelOpacity: 0,
+        torchOpacity: 0,
+        caption: `لایه ۳ از ۴: غواصی در اقیانوس عمیق (<bdi dir="ltr">deep ocean</bdi>) و تماشای حیات وحش دریایی.`
+      },
+      {
+        depth: `35–40 m+`,
+        breath: `Air Tank + Torch`,
+        risk: `Very High`,
+        yBand: 242,
+        diverY: 256,
+        tankOpacity: 1,
+        snorkelOpacity: 0,
+        torchOpacity: 0.28,
+        caption: `لایه ۴ از ۴: ورود به غار زیرآبی (<bdi dir="ltr">cave</bdi>) با کلاه ایمنی، چراغ‌قوه و رعایت سخت‌گیرانه قوانین ایمنی.`
+      }
+    ];
+
+    const AQUATIC_SPORTS = [
+      {
+        id: `scuba`,
+        nameEn: `Scuba Diving`,
+        nameFa: `غواصی اسکوبا`,
+        env: `اقیانوس، دریا، استخر آموزشی`,
+        gear: `air tank, mask, wet suit, fins`,
+        risk: `متوسط (نیاز به آموزش و مربی)`,
+        riskClass: ``,
+        sentence: `You need an air tank and a short safety course to go scuba diving.`
+      },
+      {
+        id: `snorkeling`,
+        nameEn: `Snorkeling`,
+        nameFa: `اسنورکلینگ (تنفس سطحی)`,
+        env: `سطح دریا و نزدیک ساحل (shore)`,
+        gear: `snorkel, mask, life jacket`,
+        risk: `کم تا متوسط`,
+        riskClass: ``,
+        sentence: `Snorkeling lets you see colorful fish right beneath the ocean surface.`
+      },
+      {
+        id: `freediving`,
+        nameEn: `Free Diving`,
+        nameFa: `غواصی آزاد (بدون کپسول)`,
+        env: `آب‌های عمیق آزاد (deep water)`,
+        gear: `simple mask, long fins (no air tank)`,
+        risk: `بالا (متکی بر حبس نفس)`,
+        riskClass: `warn`,
+        sentence: `Free divers hold their breath and swim deep into the ocean without an air tank.`
+      },
+      {
+        id: `cavediving`,
+        nameEn: `Cave Diving`,
+        nameFa: `غواصی در غارهای زیرآبی`,
+        env: `غارهای زیرآبی و سواحل صخره‌ای`,
+        gear: `helmet, torch, safety harness, air tank`,
+        risk: `بسیار بالا (Extreme Sport)`,
+        riskClass: `danger`,
+        sentence: `Cave diving is frightening for beginners because the underwater caves are dark.`
+      },
+      {
+        id: `kayaking`,
+        nameEn: `Kayaking`,
+        nameFa: `کایاک‌سواری`,
+        env: `سواحل، دریاچه‌ها و رودخانه‌ها`,
+        gear: `kayak, paddle, life jacket, helmet`,
+        risk: `کم تا متوسط`,
+        riskClass: ``,
+        sentence: `They rented a kayak and fastened their life jackets to explore the coast.`
+      },
+      {
+        id: `windsurfing`,
+        nameEn: `Windsurfing`,
+        nameFa: `موج‌سواری با بادبان`,
+        env: `سطح اقیانوس و امواج ساحلی`,
+        gear: `board with sail, wet suit, life jacket`,
+        risk: `متوسط`,
+        riskClass: `warn`,
+        sentence: `Windsurfing combines surfing and sailing on windy ocean waves.`
+      }
+    ];
+
+    const SAFETY_RULES = [
+      {
+        id: `course`,
+        en: `You have to do a short training course first.`,
+        fa: `ابتدا باید یک دوره آموزشی کوتاه را بگذرانید.`
+      },
+      {
+        id: `equipment`,
+        en: `You must check your air tank and mask before diving.`,
+        fa: `پیش از شیرجه باید کپسول هوا و ماسک خود را بررسی کنید.`
+      },
+      {
+        id: `instructor`,
+        en: `Your first ocean dive must be with an instructor.`,
+        fa: `نخستین شیرجه شما در اقیانوس باید همراه با مربی باشد.`
+      },
+      {
+        id: `wetsuit`,
+        en: `You should wear a wet suit in cold deep water.`,
+        fa: `در آب‌های سرد و عمیق باید لباس حرارتی غواصی بپوشید.`
+      },
+      {
+        id: `never-alone`,
+        en: `You mustn't dive alone into dark underwater caves.`,
+        fa: `هرگز نباید به‌تنهایی وارد غارهای تاریک زیرآبی شوید.`
+      }
+    ];
+
+    const STORY_VOCAB_MAP = {
+      scuba: {
+        title: `scuba diving`,
+        fa: `غواصی اسکوبا (غواصی با دستگاه تنفس مستقل زیرآبی)`,
+        note: `در داستان صوتی ۱.۲۴ کتاب Solutions، راوی پس از گذراندن دوره در استخر محلی عاشق این ورزش شد.`
+      },
+      deep: {
+        title: `deep`,
+        fa: `عمیق (صفت توصیفی برای اقیانوس و آب‌های آزاد)`,
+        note: `متضاد واژه shallow (کم‌عمق). مثال: deep blue ocean.`
+      },
+      rules: {
+        title: `safety rules`,
+        fa: `قوانین ایمنی`,
+        note: `در گرامر سطح A2 معمولاً با فعل کمکی have to یا must همراه می‌شود: You have to follow safety rules.`
+      },
+      tank: {
+        title: `air tank`,
+        fa: `کپسول هوا`,
+        note: `مهم‌ترین تفاوت scuba diving با snorkeling وجود کپسول هوا برای تنفس در عمق است.`
+      },
+      nervous: {
+        title: `nervous`,
+        fa: `مضطرب / دلواپس`,
+        note: `از صفات احساسی کلیدی Unit 2 برای توصیف حس غواص پیش از اولین تجربه.`
+      },
+      fascinated: {
+        title: `fascinated`,
+        fa: `شگفت‌زده و مجذوب‌شده`,
+        note: `صفت پایان‌پذیر با -ed برای توصیف احساس انسان؛ مشابه excited یا terrified در درس ۴ New Matrix.`
+      },
+      instructor: {
+        title: `instructor`,
+        fa: `مربی آموزشی`,
+        note: `راوی داستان پس از گرفتن مدرک تدریس (teaching qualification) به مربی غواصی تبدیل شد.`
+      }
+    };
+
+    const COLLOCATION_ITEMS = [
+      {
+        id: `col-1`,
+        prompt: `wear / put on / fasten / inflate a ________`,
+        choices: [`life jacket`, `cave`, `shore`],
+        answer: `life jacket`,
+        fa: `فعل‌های «پوشیدن، بستن و باد کردن» با «جلیقه نجات» (life jacket) همنشین هستند.`
+      },
+      {
+        id: `col-2`,
+        prompt: `breathe underwater from an ________`,
+        choices: [`air tank`, `ocean`, `instructor`],
+        answer: `air tank`,
+        fa: `در اعماق آب برای تنفس از «کپسول هوا» (air tank) استفاده می‌کنیم.`
+      },
+      {
+        id: `col-3`,
+        prompt: `swim near the surface using a ________`,
+        choices: [`snorkel`, `cliff`, `kayak`],
+        answer: `snorkel`,
+        fa: `برای شنا در سطح آب بدون کپسول، از لوله تنفس «اسنورکل» (snorkel) استفاده می‌شود.`
+      }
+    ];
+
+    const ODD_ONE_ITEMS = [
+      {
+        id: `odd-1`,
+        prompt: `کدام صفت با کلمه beach (ساحل) هم‌خوانی ندارد؟`,
+        choices: [`sandy`, `rocky`, `wooden`],
+        answer: `wooden`,
+        fa: `ساحل می‌تواند شنی (sandy) یا صخره‌ای (rocky) باشد، نه چوبی (wooden)!`
+      },
+      {
+        id: `odd-2`,
+        prompt: `کدام مورد جزو ورزش‌های آبی (aquatic sports) نیست؟`,
+        choices: [`scuba diving`, `snorkeling`, `abseiling`],
+        answer: `abseiling`,
+        fa: `Abseiling فرود از صخره یا ارتفاع با طناب است و ورزش آبی محسوب نمی‌شود.`
+      },
+      {
+        id: `odd-3`,
+        prompt: `کدام حس برای توصیف یک سفر دریایی عالی نامناسب است؟`,
+        choices: [`thrilling`, `spectacular`, `terrifying`],
+        answer: `terrifying`,
+        fa: `Terrifying به معنای «بسیار ترسناک و وحشت‌آور» است، در حالی که دو گزینه دیگر مثبت‌اند.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `۱. کدام وسیله به غواص کمک می‌کند در اعماق زیاد اقیانوس (<bdi dir="ltr">deep ocean</bdi>) نفس بکشد؟`,
+        options: [`snorkel`, `air tank`, `life jacket`, `kayak`],
+        correct: 1,
+        explanation: `برای تنفس در عمق زیاد به کپسول هوا (<bdi dir="ltr">air tank</bdi>) نیاز است؛ <bdi dir="ltr">snorkel</bdi> فقط برای سطح آب است.`
+      },
+      {
+        id: `q2`,
+        question: `۲. معنای عبارت <bdi dir="ltr">safety rules</bdi> چیست و چرا در درس غواصی مهم است؟`,
+        options: [
+          `قوانین ایمنی که باید پیش از اولین غواصی یاد بگیرید`,
+          `نام نوعی ماهی رنگارنگ در اقیانوس`,
+          `لباس مخصوص شنا در استخر`,
+          `مسابقه قایق‌رانی در ساحل`
+        ],
+        correct: 0,
+        explanation: `طبق درس هفتم و کتاب Solutions، پیش از اولین شیرجه مستقل باید یک دوره کوتاه بگذرانید و قوانین ایمنی (<bdi dir="ltr">safety rules</bdi>) را یاد بگیرید.`
+      },
+      {
+        id: `q3`,
+        question: `۳. برای شنا روی سطح آب و تماشای ماهی‌ها نزدیک ساحل (<bdi dir="ltr">shore</bdi>) کدام ورزش مناسب‌تر است؟`,
+        options: [`cave diving`, `ice diving`, `snorkeling`, `cliff diving`],
+        correct: 2,
+        explanation: `<bdi dir="ltr">Snorkeling</bdi> به شما اجازه می‌دهد با یک لوله تنفس در سطح آب زندگی زیر دریا را ببینید.`
+      },
+      {
+        id: `q4`,
+        question: `۴. جای خالی را با واژه درست پر کنید: <bdi dir="ltr">"With a _______ on, you don't get cold in the sea."</bdi>`,
+        options: [`wet suit`, `snorkel`, `helmet`, `paddle`],
+        correct: 0,
+        explanation: `لباس حرارتی غواصی (<bdi dir="ltr">wet suit</bdi>) از سرد شدن بدن در آب دریا جلوگیری می‌کند.`
+      },
+      {
+        id: `q5`,
+        question: `۵. کدام گروه فقط شامل «ورزش‌های آبی» (<bdi dir="ltr">aquatic sports</bdi>) است؟`,
+        options: [
+          `scuba diving, snorkeling, windsurfing`,
+          `rock climbing, kayaking, swimming`,
+          `abseiling, surfing, mountain biking`,
+          `paintballing, water polo, jet-skiing`
+        ],
+        correct: 0,
+        explanation: `هر سه مورد غواصی اسکوبا، اسنورکلینگ و بادبان‌سواری ورزش‌های آبی هستند.`
+      },
+      {
+        id: `q6`,
+        question: `۶. در فایل شنیداری <bdi dir="ltr">1.24</bdi> کتاب Solutions، راوی پس از علاقه‌مند شدن به غواصی چه شغلی را انتخاب کرد؟`,
+        options: [
+          `مربی غواصی (<bdi dir="ltr">scuba diving instructor</bdi>) شد`,
+          `فروشنده قایق شد`,
+          `غواصی را برای همیشه کنار گذاشت`,
+          `فقط در استخر فوتبال بازی کرد`
+        ],
+        correct: 0,
+        explanation: `دوست او از غواصی خوشش نیامد، اما راوی دوره پیشرفته و مدرک تدریس گرفت و مربی غواصی شد.`
+      }
+    ];
+
+    // =========================================================
+    // 2. APPLICATION STATE
+    // =========================================================
+    let appState = {
+      activeSlide: 0,
+      currentCategory: `all`,
+      flippedCards: [],
+      masteredWords: [],
+      activeDepthStep: 0,
+      selectedSportId: `scuba`,
+      checkedSafety: [],
+      collocationChoices: {},
+      oddOneChoices: {},
+      quizAnswers: {}
+    };
+
+    // =========================================================
+    // 3. STATE PERSISTENCE (notebookAppApi)
+    // =========================================================
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silently handle persistence unavailability in standalone preview
+        }
+      }
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              flippedCards: Array.isArray(saved.flippedCards) ? saved.flippedCards : [],
+              masteredWords: Array.isArray(saved.masteredWords) ? saved.masteredWords : [],
+              checkedSafety: Array.isArray(saved.checkedSafety) ? saved.checkedSafety : [],
+              collocationChoices: saved.collocationChoices || {},
+              oddOneChoices: saved.oddOneChoices || {},
+              quizAnswers: saved.quizAnswers || {}
+            };
+          }
+        } catch (err) {
+          // Fallback to default state
+        }
+      }
+    }
+
+    // =========================================================
+    // 4. RENDER FUNCTIONS
+    // =========================================================
+    function renderFlashcards() {
+      const grid = document.getElementById(`flashcards-grid`);
+      if (!grid) return;
+
+      const filtered = appState.currentCategory === `all`
+        ? FLASHCARDS_DATA
+        : FLASHCARDS_DATA.filter(item => item.cat === appState.currentCategory);
+
+      grid.innerHTML = filtered.map(card => {
+        const isFlipped = appState.flippedCards.includes(card.id);
+        const isMastered = appState.masteredWords.includes(card.id);
+        return `
+          <article class="flashcard-card-shell ${isMastered ? `is-mastered` : ``}">
+            <div class="flashcard-wrap ${isFlipped ? `is-flipped` : ``}" id="fc-wrap-${card.id}">
+              <button type="button" class="flashcard-btn" aria-pressed="${isFlipped}" onclick="toggleFlashcard('${card.id}')">
+                <span class="flashcard-face">
+                  <span class="fc-top">
+                    <span class="fc-pos">${card.pos}</span>
+                    <span class="fc-hint">
+                      <i data-lucide="rotate-cw" width="14" height="14" aria-hidden="true"></i>
+                      <span>کلیک برای چرخش</span>
+                    </span>
+                  </span>
+                  <span>
+                    <span class="fc-word-en" style="display: block;"><bdi dir="ltr">${card.word}</bdi></span>
+                    <span class="fc-phonetic" style="display: block;"><bdi dir="ltr">${card.phonetic}</bdi></span>
+                  </span>
+                  <span class="fa-label" style="display: block;">سطح <bdi dir="ltr">A2</bdi></span>
+                </span>
+
+                <span class="flashcard-face flashcard-back">
+                  <span class="fc-top">
+                    <span class="fc-pos"><bdi dir="ltr">${card.word}</bdi></span>
+                    <span class="fc-hint">برگشت</span>
+                  </span>
+                  <span>
+                    <span class="fc-meaning-fa" style="display: block;">${card.fa}</span>
+                    <span class="fc-example-en" style="display: block;">${card.example}</span>
+                  </span>
+                  <span class="fa-label" style="display: block;">مثال کاربردی</span>
+                </span>
+              </button>
+            </div>
+            <div class="fc-actions-row">
+              <span class="fa-label">${isMastered ? `تسلط کامل ثبت شد` : `مرور واژه`}</span>
+              <button type="button" class="master-toggle ${isMastered ? `is-done` : ``}" onclick="toggleMastered(event, '${card.id}')">
+                <i data-lucide="${isMastered ? `check` : `bookmark`}" width="14" height="14" aria-hidden="true"></i>
+                <span>${isMastered ? `یاد گرفتم` : `علامت‌گذاری`}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      refreshIcons();
+      updateDashboardCounters();
+    }
+
+    function renderSportsExplorer() {
+      const listEl = document.getElementById(`sports-cards-list`);
+      const detailEl = document.getElementById(`sport-detail-panel`);
+      if (!listEl || !detailEl) return;
+
+      listEl.innerHTML = AQUATIC_SPORTS.map(s => {
+        const isActive = s.id === appState.selectedSportId;
+        return `
+          <button type="button" class="sport-card-btn ${isActive ? `active` : ``}" onclick="selectSport('${s.id}')">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <span class="en-mono" style="color: var(--primary);"><bdi dir="ltr">${s.nameEn}</bdi></span>
+              <i data-lucide="waves" width="16" height="16" aria-hidden="true" style="color: var(--secondary);"></i>
+            </div>
+            <strong style="font-size: 1.05rem;">${s.nameFa}</strong>
+            <span class="fa-label">${s.env}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = AQUATIC_SPORTS.find(s => s.id === appState.selectedSportId) || AQUATIC_SPORTS[0];
+      detailEl.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="en-mono" style="color: var(--primary);"><bdi dir="ltr">${current.nameEn}</bdi></span>
+          <span class="status-chip ${current.riskClass}">${current.risk}</span>
+        </div>
+        <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);">${current.nameFa}</h3>
+        <div class="detail-kv-list">
+          <div class="detail-kv-item">
+            <span class="fa-label">محیط انجام</span>
+            <span>${current.env}</span>
+          </div>
+          <div class="detail-kv-item">
+            <span class="fa-label">تجهیزات مورد نیاز</span>
+            <span class="en-text" style="color: var(--on-primary-container);"><bdi dir="ltr">${current.gear}</bdi></span>
+          </div>
+        </div>
+        <div class="fa-label" style="margin-bottom: var(--space-xs);">جمله نمونه (<bdi dir="ltr">A2</bdi>):</div>
+        <div class="fc-example-en">${current.sentence}</div>
+      `;
+      refreshIcons();
+    }
+
+    function renderSafetyChecklist() {
+      const container = document.getElementById(`safety-checklist`);
+      if (!container) return;
+
+      container.innerHTML = SAFETY_RULES.map(rule => {
+        const isChecked = appState.checkedSafety.includes(rule.id);
+        return `
+          <button type="button" class="safety-item-btn ${isChecked ? `checked` : ``}" onclick="toggleSafetyRule('${rule.id}')">
+            <span class="check-box-visual" aria-hidden="true">
+              ${isChecked ? `<i data-lucide="check" width="14" height="14"></i>` : ``}
+            </span>
+            <div>
+              <div class="en-text" style="font-weight: 600; color: var(--on-surface);"><bdi dir="ltr">${rule.en}</bdi></div>
+              <div style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: 2px;">${rule.fa}</div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+
+      const pct = Math.round((appState.checkedSafety.length / SAFETY_RULES.length) * 100);
+      const bar = document.getElementById(`readiness-bar-fill`);
+      const label = document.getElementById(`readiness-pct-label`);
+      if (bar) bar.style.width = `${pct}%`;
+      if (label) label.textContent = `${pct}% READY`;
+
+      refreshIcons();
+      updateDashboardCounters();
+    }
+
+    function renderLabs() {
+      const colEl = document.getElementById(`collocation-lab-list`);
+      const oddEl = document.getElementById(`odd-one-lab-list`);
+
+      if (colEl) {
+        colEl.innerHTML = COLLOCATION_ITEMS.map(item => {
+          const picked = appState.collocationChoices[item.id];
+          const isOk = picked === item.answer;
+          return `
+            <div class="collocation-pair-row">
+              <div class="en-text" style="font-weight: 600;"><bdi dir="ltr">${item.prompt}</bdi></div>
+              <div class="choice-pills">
+                ${item.choices.map(ch => {
+                  let cls = ``;
+                  if (picked === ch) cls = ch === item.answer ? `is-correct` : `is-wrong`;
+                  return `<button type="button" class="choice-pill-btn ${cls}" onclick="pickCollocation('${item.id}', '${ch}')"><bdi dir="ltr">${ch}</bdi></button>`;
+                }).join(``)}
+              </div>
+              ${picked ? `<div class="fa-label" style="color: ${isOk ? `var(--tertiary)` : `var(--error)`};">${isOk ? `درست! ` : `دوباره دقت کنید: `}${item.fa}</div>` : ``}
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (oddEl) {
+        oddEl.innerHTML = ODD_ONE_ITEMS.map(item => {
+          const picked = appState.oddOneChoices[item.id];
+          const isOk = picked === item.answer;
+          return `
+            <div class="collocation-pair-row">
+              <div style="font-weight: 600;">${item.prompt}</div>
+              <div class="choice-pills">
+                ${item.choices.map(ch => {
+                  let cls = ``;
+                  if (picked === ch) cls = ch === item.answer ? `is-correct` : `is-wrong`;
+                  return `<button type="button" class="choice-pill-btn ${cls}" onclick="pickOddOne('${item.id}', '${ch}')"><bdi dir="ltr">${ch}</bdi></button>`;
+                }).join(``)}
+              </div>
+              ${picked ? `<div class="fa-label" style="color: ${isOk ? `var(--tertiary)` : `var(--error)`};">${isOk ? `دقیقاً! ` : `نکته: `}${item.fa}</div>` : ``}
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-questions-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(q => {
+        const chosenIdx = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosenIdx === `number`;
+        const isCorrect = hasAnswered && chosenIdx === q.correct;
+
+        return `
+          <div class="quiz-q-card">
+            <div style="font-weight: 700; font-size: 1.05rem;">${q.question}</div>
+            <div class="quiz-options-list">
+              ${q.options.map((opt, idx) => {
+                let cls = ``;
+                if (hasAnswered) {
+                  if (idx === q.correct) cls = `selected-correct`;
+                  else if (idx === chosenIdx) cls = `selected-wrong`;
+                }
+                return `
+                  <button type="button" class="quiz-opt-btn ${cls}" onclick="answerQuiz('${q.id}', ${idx})">
+                    <span>${opt}</span>
+                    ${hasAnswered && idx === q.correct ? `<i data-lucide="check-circle-2" width="18" height="18" style="color: var(--tertiary);" aria-hidden="true"></i>` : ``}
+                    ${hasAnswered && idx === chosenIdx && idx !== q.correct ? `<i data-lucide="x-circle" width="18" height="18" style="color: var(--error);" aria-hidden="true"></i>` : ``}
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            <div class="quiz-feedback ${hasAnswered ? `show ${isCorrect ? `ok` : `err`}` : ``}">
+              ${hasAnswered ? `${isCorrect ? `آفرین! ` : `پاسخ صحیح گزینه دیگری است. `}${q.explanation}` : ``}
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      refreshIcons();
+      updateDashboardCounters();
+    }
+
+    function updateDashboardCounters() {
+      const vocabCount = appState.masteredWords.length;
+      const safetyCount = appState.checkedSafety.length;
+      let quizCorrect = 0;
+      let quizAnswered = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (typeof appState.quizAnswers[q.id] === `number`) {
+          quizAnswered++;
+          if (appState.quizAnswers[q.id] === q.correct) quizCorrect++;
+        }
+      });
+
+      const hv = document.getElementById(`hero-vocab-count`);
+      const hvs = document.getElementById(`hero-vocab-status`);
+      if (hv) hv.textContent = `${vocabCount} / ${FLASHCARDS_DATA.length}`;
+      if (hvs) hvs.textContent = vocabCount === FLASHCARDS_DATA.length ? `تکمیل شد` : `${vocabCount} واژه علامت خورد`;
+
+      const vChip = document.getElementById(`vocab-chip-text`);
+      if (vChip) vChip.textContent = `${vocabCount} از ${FLASHCARDS_DATA.length} واژه مرور شد`;
+
+      const hs = document.getElementById(`hero-safety-count`);
+      const hss = document.getElementById(`hero-safety-status`);
+      if (hs) hs.textContent = `${safetyCount} / ${SAFETY_RULES.length}`;
+      if (hss) hss.textContent = safetyCount === SAFETY_RULES.length ? `آماده شیرجه` : `در حال بررسی`;
+
+      const hq = document.getElementById(`hero-quiz-score`);
+      const hqs = document.getElementById(`hero-quiz-status`);
+      if (hq) hq.textContent = `${quizCorrect} / ${QUIZ_QUESTIONS.length}`;
+      if (hqs) hqs.textContent = quizAnswered === 0 ? `شروع نشده` : `${quizAnswered} سوال پاسخ داده شد`;
+
+      const qBig = document.getElementById(`quiz-score-big`);
+      const qVerdict = document.getElementById(`quiz-verdict-text`);
+      if (qBig) qBig.textContent = `${quizCorrect} / ${QUIZ_QUESTIONS.length}`;
+      if (qVerdict) {
+        if (quizAnswered === 0) {
+          qVerdict.textContent = `هنوز به سوالی پاسخ نداده‌اید. از سوال ۱ شروع کنید.`;
+        } else if (quizAnswered < QUIZ_QUESTIONS.length) {
+          qVerdict.textContent = `${quizAnswered} از ${QUIZ_QUESTIONS.length} سوال پاسخ داده شده است. ادامه دهید!`;
+        } else if (quizCorrect >= 5) {
+          qVerdict.textContent = `عالی! تسلط شما بر واژگان و نکات ایمنی غواصی سطح A2 کامل است.`;
+        } else {
+          qVerdict.textContent = `آزمون تمام شد. کارت‌های واژگان اسلاید ۲ را دوباره مرور کنید.`;
+        }
+      }
+
+      const sv = document.getElementById(`summary-vocab-val`);
+      const ss = document.getElementById(`summary-safety-val`);
+      const sq = document.getElementById(`summary-quiz-val`);
+      if (sv) sv.textContent = `${vocabCount} / ${FLASHCARDS_DATA.length}`;
+      if (ss) ss.textContent = `${safetyCount} / ${SAFETY_RULES.length}`;
+      if (sq) sq.textContent = `${quizCorrect} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function renderDock() {
+      const dotsEl = document.getElementById(`dock-dots`);
+      const slides = document.querySelectorAll(`.slide-target`);
+      if (!dotsEl) return;
+
+      dotsEl.innerHTML = Array.from(slides).map((_, idx) => `
+        <button type="button" class="dock-dot ${idx === appState.activeSlide ? `active` : ``}" aria-label="رفتن به اسلاید ${idx + 1}" onclick="jumpToSlide(${idx})"></button>
+      `).join(``);
+
+      updateDockActive(appState.activeSlide);
+    }
+
+    function updateDockActive(index) {
+      appState.activeSlide = index;
+      const slides = document.querySelectorAll(`.slide-target`);
+      const total = slides.length;
+
+      slides.forEach((s, i) => {
+        s.classList.toggle(`is-active-slide`, i === index);
+      });
+
+      const dots = document.querySelectorAll(`.dock-dot`);
+      dots.forEach((d, i) => {
+        d.classList.toggle(`active`, i === index);
+      });
+
+      const counter = document.getElementById(`dock-counter`);
+      if (counter) {
+        const pad = n => String(n).padStart(2, `0`);
+        counter.textContent = `${pad(index + 1)} / ${pad(total)}`;
+      }
+
+      const prevBtn = document.getElementById(`dock-prev-btn`);
+      const nextBtn = document.getElementById(`dock-next-btn`);
+      if (prevBtn) prevBtn.disabled = index <= 0;
+      if (nextBtn) nextBtn.disabled = index >= total - 1;
+    }
+
+    // =========================================================
+    // 5. INTERACTION HANDLERS (All hoisted function declarations)
+    // =========================================================
+    function jumpToSlide(index) {
+      const slides = document.querySelectorAll(`.slide-target`);
+      if (index < 0 || index >= slides.length) return;
+      const target = slides[index];
+      if (!target) return;
+      updateDockActive(index);
+      target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      saveState();
+    }
+
+    function stepSlide(delta) {
+      const slides = document.querySelectorAll(`.slide-target`);
+      const next = Math.max(0, Math.min(slides.length - 1, appState.activeSlide + delta));
+      jumpToSlide(next);
+    }
+
+    function filterFlashcards(category, btnEl) {
+      appState.currentCategory = category;
+      document.querySelectorAll(`.filter-chip`).forEach(c => c.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      renderFlashcards();
+      saveState();
+    }
+
+    function toggleFlashcard(id) {
+      const idx = appState.flippedCards.indexOf(id);
+      const willFlip = idx === -1;
+      if (willFlip) appState.flippedCards.push(id);
+      else appState.flippedCards.splice(idx, 1);
+
+      const wrap = document.getElementById(`fc-wrap-${id}`);
+      if (wrap) {
+        wrap.classList.toggle(`is-flipped`, willFlip);
+        const btn = wrap.querySelector(`.flashcard-btn`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(willFlip));
+      }
+      saveState();
+    }
+
+    function toggleMastered(event, id) {
+      event.stopPropagation();
+      const idx = appState.masteredWords.indexOf(id);
+      if (idx === -1) appState.masteredWords.push(id);
+      else appState.masteredWords.splice(idx, 1);
+      renderFlashcards();
+      saveState();
+    }
+
+    function flipAllCards() {
+      const visible = appState.currentCategory === `all`
+        ? FLASHCARDS_DATA
+        : FLASHCARDS_DATA.filter(c => c.cat === appState.currentCategory);
+      const allFlipped = visible.every(c => appState.flippedCards.includes(c.id));
+      if (allFlipped) {
+        appState.flippedCards = appState.flippedCards.filter(id => !visible.some(v => v.id === id));
+      } else {
+        visible.forEach(v => {
+          if (!appState.flippedCards.includes(v.id)) appState.flippedCards.push(v.id);
+        });
+      }
+      renderFlashcards();
+      saveState();
+    }
+
+    function activateDepthStep(stepIdx) {
+      const zone = DEPTH_ZONES[stepIdx];
+      if (!zone) return;
+      appState.activeDepthStep = stepIdx;
+
+      const hudDepth = document.getElementById(`hud-depth`);
+      const hudBreath = document.getElementById(`hud-breath`);
+      const hudRisk = document.getElementById(`hud-risk`);
+      const caption = document.getElementById(`scrolly-caption`);
+
+      if (hudDepth) hudDepth.textContent = zone.depth;
+      if (hudBreath) hudBreath.textContent = zone.breath;
+      if (hudRisk) hudRisk.textContent = zone.risk;
+      if (caption) caption.innerHTML = zone.caption;
+
+      const band = document.getElementById(`svg-depth-band`);
+      const diver = document.getElementById(`svg-diver-group`);
+      const tank = document.getElementById(`svg-air-tank`);
+      const snorkel = document.getElementById(`svg-snorkel-tube`);
+      const torch = document.getElementById(`svg-torch-beam`);
+
+      if (band) band.setAttribute(`y`, String(zone.yBand));
+      if (diver) diver.setAttribute(`transform`, `translate(210, ${zone.diverY})`);
+      if (tank) tank.setAttribute(`opacity`, String(zone.tankOpacity));
+      if (snorkel) snorkel.setAttribute(`opacity`, String(zone.snorkelOpacity));
+      if (torch) torch.setAttribute(`opacity`, String(zone.torchOpacity));
+
+      document.querySelectorAll(`.depth-step`).forEach(el => {
+        el.classList.toggle(`is-active`, Number(el.dataset.step) === stepIdx);
+      });
+      document.querySelectorAll(`.depth-tab-btn`).forEach(el => {
+        el.classList.toggle(`active`, Number(el.dataset.step) === stepIdx);
+      });
+
+      saveState();
+    }
+
+    function selectSport(sportId) {
+      appState.selectedSportId = sportId;
+      renderSportsExplorer();
+      saveState();
+    }
+
+    function toggleSafetyRule(ruleId) {
+      const idx = appState.checkedSafety.indexOf(ruleId);
+      if (idx === -1) appState.checkedSafety.push(ruleId);
+      else appState.checkedSafety.splice(idx, 1);
+      renderSafetyChecklist();
+      saveState();
+    }
+
+    function showStoryWord(key) {
+      const info = STORY_VOCAB_MAP[key];
+      const well = document.getElementById(`story-vocab-well`);
+      if (!info || !well) return;
+      well.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <strong class="en-text" style="color: var(--primary); font-size: 1.05rem;"><bdi dir="ltr">${info.title}</bdi></strong>
+          <span class="status-chip">واژه کلیدی متن</span>
+        </div>
+        <div style="font-weight: 700; margin-top: var(--space-xs);">${info.fa}</div>
+        <p style="color: var(--on-surface-variant); font-size: 0.92rem; margin-top: 4px;">${info.note}</p>
+      `;
+    }
+
+    function pickCollocation(itemId, choice) {
+      appState.collocationChoices[itemId] = choice;
+      renderLabs();
+      saveState();
+    }
+
+    function pickOddOne(itemId, choice) {
+      appState.oddOneChoices[itemId] = choice;
+      renderLabs();
+      saveState();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i><span>برای تایید دوباره کلیک کنید</span>`;
+        refreshIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>بازنشانی کل پیشرفت</span>`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>بازنشانی کل پیشرفت</span>`;
+      appState.flippedCards = [];
+      appState.masteredWords = [];
+      appState.checkedSafety = [];
+      appState.collocationChoices = {};
+      appState.oddOneChoices = {};
+      appState.quizAnswers = {};
+      appState.activeDepthStep = 0;
+
+      renderFlashcards();
+      activateDepthStep(0);
+      renderSafetyChecklist();
+      renderLabs();
+      renderQuiz();
+      saveState();
+    }
+
+    // =========================================================
+    // 6. OBSERVERS & INITIALIZATION
+    // =========================================================
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function setupObservers() {
+      // Reveal animations (fire once per element)
+      const revealEls = document.querySelectorAll(`.reveal-item`);
+      if (`IntersectionObserver` in window) {
+        const revealIO = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => revealIO.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add(`is-visible`));
+      }
+
+      // Active slide tracker for presentation dock
+      const slideTargets = document.querySelectorAll(`.slide-target`);
+      if (`IntersectionObserver` in window) {
+        const slideIO = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.dataset.slideIndex);
+              if (!Number.isNaN(idx)) updateDockActive(idx);
+            }
+          });
+        }, { threshold: 0.35 });
+        slideTargets.forEach(el => slideIO.observe(el));
+      }
+
+      // Scrollytelling depth steps (Scrollama if loaded, else IntersectionObserver)
+      let scrollyWired = false;
+      if (window.scrollama) {
+        try {
+          const scroller = window.scrollama();
+          scroller
+            .setup({ step: `.depth-step`, offset: 0.55 })
+            .onStepEnter(resp => {
+              if (typeof resp.index === `number`) activateDepthStep(resp.index);
+            });
+          window.addEventListener(`resize`, scroller.resize);
+          scrollyWired = true;
+        } catch (err) {
+          scrollyWired = false;
+        }
+      }
+      if (!scrollyWired && `IntersectionObserver` in window) {
+        const depthIO = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const stepIdx = Number(entry.target.dataset.step);
+              if (!Number.isNaN(stepIdx)) activateDepthStep(stepIdx);
+            }
+          });
+        }, { threshold: 0.55 });
+        document.querySelectorAll(`.depth-step`).forEach(el => depthIO.observe(el));
+      }
+    }
+
+    async function initApp() {
+      await loadState();
+
+      // Sync filter chip UI if saved
+      document.querySelectorAll(`.filter-chip`).forEach(c => {
+        c.classList.toggle(`active`, c.dataset.cat === appState.currentCategory);
+      });
+
+      renderFlashcards();
+      activateDepthStep(appState.activeDepthStep || 0);
+      renderSportsExplorer();
+      renderSafetyChecklist();
+      renderLabs();
+      renderQuiz();
+      renderDock();
+      setupObservers();
+      refreshIcons();
+
+      // Keyboard Left/Right navigation for presentation feel (skip when typing)
+      document.addEventListener(`keydown`, e => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : ``;
+        if (tag === `input` || tag === `textarea` || tag === `select`) return;
+        if (e.key === `ArrowLeft`) stepSlide(1);
+        else if (e.key === `ArrowRight`) stepSlide(-1);
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
